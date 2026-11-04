@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نمونه‌کار ادیتور ویدیو</title>
+<meta name="description" content="نمونه‌کار، پک‌های ادیت و تعرفهٔ ادیت ویدیو و موشن‌گرافیک.">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:300;src:url(fonts/vazirmatn-arabic-300-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:300;src:url(fonts/vazirmatn-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/vazirmatn-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:600;src:url(fonts/vazirmatn-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:800;src:url(fonts/vazirmatn-arabic-800-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:800;src:url(fonts/vazirmatn-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:900;src:url(fonts/vazirmatn-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:900;src:url(fonts/vazirmatn-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#f6f5f2;--card:#fff;--tx:#141414;--mu:#6b6b6b;--ln:#e4e2dc;--ac:#c8102e;--btn:#141414;--btt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0f;--card:#17171a;--tx:#f2f2f0;--mu:#9a9a9a;--ln:#2a2a2e;--ac:#ff3b52;--btn:#f2f2f0;--btt:#0e0e0f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e0f;--card:#17171a;--tx:#f2f2f0;--mu:#9a9a9a;--ln:#2a2a2e;--ac:#ff3b52;--btn:#f2f2f0;--btt:#0e0e0f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+.w{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px}
+nav a{color:var(--mu);text-decoration:none;margin-inline-start:18px}
+nav a:hover{color:var(--tx)}
+.logo{font-weight:900;font-size:clamp(22px,4vw,28px);line-height:1;letter-spacing:.5px;color:var(--tx);direction:ltr;unicode-bidi:isolate;font-family:"Vazirmatn",system-ui,sans-serif}
+.logo i{color:var(--ac);font-style:normal}
+.hero{padding:56px 0 40px;display:grid;gap:28px}
+.tag{display:inline-block;font-size:13px;color:var(--ac);border:1px solid var(--ln);border-radius:99px;padding:2px 14px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.3;margin:12px 0;font-weight:800}
+.hero p{color:var(--mu);max-width:560px;margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.b{display:inline-block;padding:11px 24px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:600;border:1px solid var(--btn);transition:transform .2s}
+.b:hover{transform:translateY(-2px)}
+.b.p{background:var(--btn);color:var(--btt)}
+.b.s{color:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.stats div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;text-align:center}
+.stats b{display:block;font-size:26px}
+.stats span{font-size:13px;color:var(--mu)}
+section{padding:48px 0;border-top:1px solid var(--ln)}
+h2{font-size:26px;margin:0 0 10px}
+h2::after{content:"";display:block;width:38px;height:3px;border-radius:3px;background:var(--ac);margin-top:8px}
+.c li::marker,summary::marker{color:var(--ac)}
+.stats b{color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 26px;font-size:15px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.c h3{margin:0 0 6px;font-size:18px}
+.c p,.c li{color:var(--mu);font-size:14px;margin:0}
+.c ul{padding:0 18px 0 0;margin:10px 0 0}
+.n{color:var(--ac);font-weight:800;font-size:13px}
+.c h3 .n{font-size:inherit}
+#price .g3 .c h3{font-size:23px;margin-bottom:2px}
+#process .c h3{font-size:21px}
+.price .fr{display:block;font-size:13px;color:var(--ac);font-weight:600}
+.price{font-size:22px;font-weight:800;margin:10px 0 2px}
+.price small{font-size:12px;color:var(--mu);font-weight:400}
+.hl{border-color:var(--ac)}
+.vid{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,var(--ln),var(--card));display:grid;place-items:center;margin-bottom:12px;font-size:28px;color:var(--mu)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vid .pl{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);padding-inline-start:4px;opacity:.9;transition:transform .2s,opacity .2s}
+a.c:hover .vid img{transform:scale(1.04)}
+a.c:hover .vid .pl{transform:scale(1.1);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:3px 16px;font-size:14px}
+.cv{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mu);font-size:14px;margin:8px 0 0}
+.tbl{overflow-x:auto}
+footer{padding:36px 0 50px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:13px}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.nl{display:flex;align-items:center;flex-wrap:wrap}
+.tg{margin-inline-start:18px;background:none;border:1px solid var(--ln);color:var(--tx);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
+.tg:hover{border-color:var(--tx)}
+a.c{text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+a.c:hover{transform:translateY(-3px);border-color:var(--ac)}
+.links a{text-decoration:none;color:inherit}
+.links a:hover span{border-color:var(--tx)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media(max-width:640px){
+nav{flex-direction:column;align-items:flex-start;gap:8px}
+nav .nl a{margin-inline-start:0;margin-inline-end:14px}
+.tg{margin-inline-start:0}
+.stats b{font-size:21px}
+.hero{padding-top:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b,a.c,.vid img,.vid .pl{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><span class="logo">MinCut<i>.</i></span>
+<div class="nl"><a href="#about">درباره من</a><a href="#packs">پک‌ها</a><a href="#work">نمونه‌کار</a><a href="#price">تعرفه</a><a href="#contact">تماس</a><button class="tg" id="tg" type="button" aria-label="تغییر حالت روشن/تاریک">◐</button></div></nav>
+
+<header class="hero" id="about">
+<div>
+<h1>از ایده تا ویو میلیونی</h1>
+<p>با سلام خدمت شما دوست عزیز، امین هستم، ۲۲ سالمه و از ۱۷ سالگی با تدوین آشنا شدم و فعالیت حرفه‌ای من از سن ۱۹ سالگی شروع شد. ادیت فقط برش و چسباندن نیست؛ ریتم، رنگ و داستانِ هر پلان را باید طوری کنار هم گذاشت که ویدیوی شما حس درست رو منتقل کنه و موجب بازخورد مثبت و دیده شدن بشه. از سبک سینماتیک تا مینیمال و موشن‌گرافیک، همراه شما هستم تا ایده‌هاتون به ویدیویی تمیز و حرفه‌ای تبدیل بشه.</p>
+<div class="row">
+<a class="b p" href="files/MinCut-Resume.pdf" id="cv" download="MinCut-Resume.pdf">دانلود رزومه (PDF)</a>
+<a class="b s" href="#work">دیدن نمونه‌کارها</a>
+</div>
+</div>
+<div class="stats">
+<div><b>+۲۵۰</b><span>پروژه تحویل‌شده</span></div>
+<div><b>۳</b><span>سال تجربه</span></div>
+<div><b>+۵۰</b><span>مشتری راضی</span></div>
+</div>
+</header>
+
+<section id="resume">
+<div class="c cv">
+<div><h3>رزومه من</h3><p>برای دانلود و مشاهده رزومه کامل من کلیک کنید.</p></div>
+<a class="b p" href="files/MinCut-Resume.pdf" target="_blank" rel="noopener">مشاهده / دانلود رزومه</a>
+</div>
+</section>
+
+<section id="skills">
+<h2>مهارت‌ها و ابزارها</h2>
+<p class="sub">هر آنچه برای تحویل یک کار کامل لازم است.</p>
+<div class="chips"><span>Premiere Pro</span><span>After Effects</span><span>Stable Diffusion</span><span>Illustrator</span><span>Wondershare Filmora 15</span><span>Photoshop</span><span>کالر گریدینگ</span><span>ساندیزاین</span><span>تایپوگرافی متحرک</span></div>
+</section>
+
+<section id="packs">
+<h2>پک‌های ادیت</h2>
+<p class="sub">هر پک، سبک و حال‌وهوای خودش رو داره.<br>اگه تو ذهنت یه سبک خاص هست، یا هنوز نمی‌دونی چی به برندت میاد، با یه مشاوره رایگان با هم سبک منحصربه‌فرد خودت رو می‌سازیم.</p>
+<div class="g3">
+<div class="c"><h3><span class="n">۰۱</span> مینیمال</h3><p>مناسب کسب‌وکارهای نوپا، معرفی محصول، محتوای شخصی.</p>
+<ul><li>برش‌های دقیق و بی‌حاشیه</li><li>تایپوگرافی نیمه‌حرفه‌ای</li><li>اصلاح رنگ و نور</li><li>ساند دیزاین</li></ul></div>
+<div class="c hl"><h3><span class="n">۰۲</span> سینماتیک</h3><p>مناسب برندینگ، پیج‌های فروشگاهی و خدماتی.</p>
+<ul><li>ریتم و تدوین داستان‌محور</li><li>موشن‌های تمیز و حساب‌شده</li><li>اصلاح رنگ پیشرفته و سینمایی</li><li>ساند دیزاین اختصاصی</li></ul></div>
+<div class="c"><h3><span class="n">۰۳</span> موشن‌گرافیک</h3><p>مناسب محتوای آموزشی، تبلیغات و برندینگ حرفه‌ای.</p>
+<ul><li>فریم به فریم موشن و انیمیشن</li><li>اینفوگرافیک متحرک</li><li>ترنزیشن‌های سفارشی</li><li>ساند دیزاین پیشرفته</li></ul></div>
+</div>
+</section>
+
+<section id="work">
+<h2>نمونه‌کارها</h2>
+<p class="sub">جهت تماشای هر کدام از نمونه‌کارها روی آن کلیک فرمایید تا از طریق Google Drive برای شما پخش شود.</p>
+<div class="g3">
+<a class="c" href="https://drive.google.com/file/d/18mVJvec505rHm1IPljZTMVFr-JEvBnOR/view?usp=drive_link" target="_blank" rel="noopener"><div class="vid"><img src="images/minimal.jpg" alt="کاور نمونه‌کار مینیمال" width="1920" height="1080" loading="lazy" decoding="async"><span class="pl" aria-hidden="true">▶</span></div><h3>نمونه‌کار مینیمال</h3><p>مینیمال · ادیت تمیز و ساده</p></a>
+<a class="c" href="https://drive.google.com/file/d/1c4K06iWfBxqzmC8tEavnid3G2xz2HJu2/view?usp=drive_link" target="_blank" rel="noopener"><div class="vid"><img src="images/cinematic.jpg" alt="کاور نمونه‌کار سینماتیک" width="1920" height="1080" loading="lazy" decoding="async"><span class="pl" aria-hidden="true">▶</span></div><h3>نمونه‌کار سینماتیک</h3><p>سینماتیک · تیزر</p></a>
+<a class="c" href="https://drive.google.com/file/d/11yjF_KKUD6SQBYc-KWL08hCOiAaveML-/view?usp=drive_link" target="_blank" rel="noopener"><div class="vid"><img src="images/motion.jpg" alt="کاور نمونه‌کار موشن‌گرافیک" width="1920" height="1080" loading="lazy" decoding="async"><span class="pl" aria-hidden="true">▶</span></div><h3>نمونه‌کار موشن‌گرافیک</h3><p>موشن‌گرافیک · تبلیغ اینستاگرام</p></a>
+</div>
+</section>
+
+<section id="price">
+<h2>نرخ‌نامه</h2>
+<p class="sub">نرخ‌ها از مبلغ مشخص‌شده شروع می‌شود و بسته به پروژه تعیین می‌گردد.</p>
+<div class="g3">
+<div class="c"><h3>مینیمال</h3><div class="price"><small class="fr">شروع قیمت</small><small>از</small> ۸۰۰,۰۰۰ <small>تومان</small></div>
+<ul><li>تا سقف ۴۵ ثانیه</li><li>۱ بار اصلاحیهٔ رایگان</li><li>تحویل ۲۴ ساعته</li></ul></div>
+<div class="c hl"><h3>سینماتیک</h3><div class="price"><small class="fr">شروع قیمت</small><small>از</small> ۱,۳۰۰,۰۰۰ <small>تومان</small></div>
+<ul><li>تا سقف ۴۵ ثانیه</li><li>۲ بار اصلاحیه</li><li>تحویل ۴۸ ساعته</li></ul></div>
+<div class="c"><h3>موشن‌گرافیک</h3><div class="price"><small class="fr">شروع قیمت</small><small>از</small> ۱,۲۵۰,۰۰۰ <small>تومان</small></div>
+<ul><li>تا سقف ۳۰ ثانیه</li><li>۲ بار اصلاحیه</li><li>تحویل ۴۸ تا ۷۲ ساعته</li></ul></div>
+</div>
+<p class="sub" style="margin-top:18px">نرخ پروژه‌های ماهانه و همکاری‌های بلندمدت تعرفهٔ جداگانه دارد؛ برای قیمت دقیق پیام بدهید.</p>
+<div class="c cv" style="margin-top:22px">
+<div><h3>نرخ‌نامه</h3><p>برای مشاهده دقیق‌تر قیمت از این لیست استفاده فرمایید.</p></div>
+<a class="b p" href="files/MinCut-PriceList.pdf" download="MinCut-PriceList.pdf">دانلود نرخ‌نامه (PDF)</a>
+</div>
+</section>
+
+<section id="process">
+<h2>روند کار</h2>
+<p class="sub">ساده، شفاف و بدون سردرگمی.</p>
+<div class="g3">
+<div class="c"><h3><span class="n">۱</span> انتخاب سبک</h3><p>هدف، مخاطب و سبک را با هم مشخص می‌کنیم.</p></div>
+<div class="c"><h3><span class="n">۲</span> پیش‌پرداخت</h3><p>۵۰٪ برای شروع و رزرو زمان.</p></div>
+<div class="c"><h3><span class="n">۳</span> نسخهٔ اول</h3><p>پیش‌نمایش برای بازخورد شما.</p></div>
+<div class="c"><h3><span class="n">۴</span> اصلاحیه و تحویل</h3><p>اعمال تغییرات و تحویل فایل نهایی.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>سؤالات پرتکرار</h2><p class="sub"></p>
+<details><summary>فایل‌های خام را چطور بفرستم؟</summary><p>از طریق Google Drive یا هر لینک دانلودی. حجم زیاد هم مشکلی ندارد.</p></details>
+<details><summary>اصلاحیهٔ اضافه چطور حساب می‌شود؟</summary><p>اصلاحیه‌های داخل پک رایگان است؛ موارد بیشتر با نرخ ساعتی محاسبه می‌شود.</p></details>
+<details><summary>پروژهٔ فوری هم می‌گیرید؟</summary><p>بله، با تعرفهٔ فوری (۳۰٪ اضافه) و بسته به زمان‌بندی.</p></details>
+<details><summary>خروجی با چه کیفیتی تحویل می‌شود؟</summary><p>Full HD یا 4K، با فرمت دلخواه برای هر پلتفرم.</p></details>
+<details><summary>تخفیف هم می‌دید؟</summary><p>در صورت همکاری ماهانه و همکاری بلندمدت بله، شامل تخفیف‌های درصدی خواهید شد.</p></details>
+<details><summary>امکان شروع همکاری بدون پیش‌پرداخت وجود دارد؟</summary><p>خیر، برای شروع همکاری ۵۰ درصد پیش‌پرداخت الزامی می‌باشد.</p></details>
+</section>
+
+<section id="contact">
+<h2>برای دیده شدن، باید با محتوای قوی حرفی برای گفتن داشته باشید.</h2>
+<p class="sub">از طریق راه‌های ارتباطی زیر با من در تماس باشید.</p>
+<div class="row">
+<a class="b p" href="https://t.me/MincutAe" target="_blank" rel="noopener">پیام در تلگرام</a>
+<a class="b s" href="https://instagram.com/mincut_ae" target="_blank" rel="noopener">دایرکت اینستاگرام</a>
+<a class="b s" href="mailto:amindesigner83@gmail.com">ایمیل</a>
+</div>
+</section>
+
+<footer>
+© ۱۴۰۵ · MinCut
+</footer>
+</div>
+<script>
+document.getElementById("tg").addEventListener("click",function(){
+var r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";
+r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}
+});
+</script>
+</body>
+</html>
