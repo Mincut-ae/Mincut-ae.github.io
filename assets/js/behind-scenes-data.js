@@ -1,0 +1,1 @@
+window.MC_BTS=["assets/images/bts/bts-01.webp","assets/images/bts/bts-02.webp","assets/images/bts/bts-03.webp","assets/images/bts/bts-04.webp","assets/images/bts/bts-05.webp"]

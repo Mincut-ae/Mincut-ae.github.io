@@ -1,0 +1,1 @@
+document.body.classList.add('mc-home')

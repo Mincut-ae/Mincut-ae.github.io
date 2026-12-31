@@ -1,0 +1,1 @@
+window.mcSeen=function(el){if(!window.IntersectionObserver)return true;var p=el.parentElement;if(!p.mcIO){p.mcSeen=true;p.mcIO=new IntersectionObserver(function(a){p.mcSeen=a[a.length-1].isIntersecting},{rootMargin:"100px"});p.mcIO.observe(p)}return p.mcSeen};window.mcTouch=window.matchMedia("(pointer:coarse)").matches

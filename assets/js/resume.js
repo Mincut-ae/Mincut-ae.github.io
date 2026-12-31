@@ -1,0 +1,1 @@
+window.MC_RESUME_PDF="assets/docs/MinCut-Resume.pdf"

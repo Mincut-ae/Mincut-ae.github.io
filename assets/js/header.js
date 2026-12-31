@@ -1,0 +1,1 @@
+addEventListener("scroll",function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;document.getElementById("mc-head").style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true})

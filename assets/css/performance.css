@@ -1,0 +1,29 @@
+
+/* mc-perf: performance mode (no blur) */
+html:not([data-fx="full"]) *,html:not([data-fx="full"]) *::before,html:not([data-fx="full"]) *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not([data-fx="full"]) body .floating-nav{animation:none!important;background:var(--card)!important}
+html:not([data-fx="full"]) .project-cover::after{filter:none!important}
+html:not([data-fx="full"]) .home-page .mc-heading-word{filter:none!important}
+/* soft entrance: opacity and transform only */
+@keyframes mc-mid-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+html[data-fx="perf"] main{animation:mc-mid-in .45s ease-out backwards}
+html[data-fx="perf"] .motion-word,html[data-fx="perf"] .hero>p,html[data-fx="perf"] .hero-actions,html[data-fx="perf"] .hero-work-link,html[data-fx="perf"] .page-intro>p,html[data-fx="perf"] .service-card,html[data-fx="perf"] .home-page .hero h1{animation:mc-mid-in .55s ease-out backwards!important}
+html[data-fx="perf"] .floating-nav .mc-nav-pill.mc-nav-pill-animate{transition:left .3s ease-out,width .3s ease-out!important}
+@media(prefers-reduced-motion:reduce){html[data-fx="perf"] main,html[data-fx="perf"] .motion-word,html[data-fx="perf"] main *{animation:none!important}html[data-fx="perf"] .floating-nav .mc-nav-pill{transition:none!important}}
+
+
+/* ===== Performance mode: simple glass, simple motion ===== */
+@keyframes mc-fade{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes mc-breathe{50%{opacity:.6}}
+/* glass boxes become flat solid boxes */
+html[data-fx="perf"] body :is(.floating-nav,.card-top>span,.play-circle,.secondary-button,.mcv-bts-cover,.mcp-btn){box-shadow:none!important}
+html[data-fx="perf"] body :is(.mc-kit-box>li,.mc-contact-channels>*,.mc-why-grid article.mc-why-card){background:rgba(16,16,19,.86)!important;box-shadow:none!important}
+html[data-fx="perf"] ::backdrop{background:#000c!important}
+/* same entrances, reduced to a short fade (delays are kept) */
+html[data-fx="perf"] body :is(.mc-kit-box.mcx-in>li,.mc-kit-box.mcx-in .mcx-s,.mc-steps ol.mcx-in>li>i,.mc-steps ol.mcx-in>li>div,.mcp-flow.mcx-in>li>i,.mcp-flow.mcx-in>li>div,.mcv-mosaic.mcx-in>button,.mcv-card,.mc-poster-hero,.mc-hero-video,.mc-bar-in,.mcv-links button,.mcv-links a,.mcv-stage .nx,.mcv-stage .pv,#mc-order[open],.mcv-box[open],.mc-bx[open],.mc-vd){animation-name:mc-fade!important;animation-timing-function:ease-out!important}
+html[data-fx="perf"] body .floating-nav{animation:mc-fade .4s ease-out backwards!important}
+html[data-fx="perf"] .home-page .mc-heading-word{animation:mc-fade .45s ease-out backwards}
+/* endless effects become a light opacity pulse */
+html[data-fx="perf"] body :is(.mc-toggle,.mc-dur-btn:not(.go),.mcp-liquid){animation:mc-breathe 3s ease-in-out infinite!important}
+html[data-fx="perf"] body .mcv-about::before,html[data-fx="perf"] body .inline-platforms>span{animation:mc-breathe 4s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){html[data-fx="perf"] body *,html[data-fx="perf"] body *::before{animation:none!important}}

@@ -1,0 +1,1 @@
+window.MC_HERO="assets/videos/hero.mp4";window.MC_POSTER="assets/images/backgrounds/bg-05.webp";
