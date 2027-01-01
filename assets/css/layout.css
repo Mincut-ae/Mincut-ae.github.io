@@ -436,3 +436,12 @@ html[data-theme=dark] .mcp-plans>.mcp-plan::before{opacity:.28}
 section.contact-banner::before{background-size:150% auto!important;background-position:center!important}
 .mcv-about::before{height:5px!important;left:-100%!important;right:auto!important;width:200%!important;background:linear-gradient(90deg,#8b45e8,#f2c230 33.33%,#2fbf7f 66.66%,#8b45e8) repeat-x!important;background-size:50% 100%!important;animation:mcx-run 9s linear infinite!important}
 @keyframes mcx-run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* Home tab: subtle vertical alignment only; keep the floating tabs and theme switch fixed. */
+@supports selector(body:has(main.home-page)) {
+  body:has(main.home-page:not(.mc-about):not(.mc-price):not(.mc-work):not(.mc-ctp)) .site-header .brand {
+    top: 27.5px !important; /* 2 mm lower than the original 20px */
+  }
+  body:has(main.home-page:not(.mc-about):not(.mc-price):not(.mc-work):not(.mc-ctp)) main.home-page {
+    transform: translateY(-14px);
+  }
+}
