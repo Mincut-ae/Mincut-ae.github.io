@@ -20,7 +20,7 @@ html[data-fx="perf"] body :is(.floating-nav,.card-top>span,.play-circle,.seconda
 html[data-fx="perf"] body :is(.mc-kit-box>li,.mc-contact-channels>*,.mc-why-grid article.mc-why-card){background:rgba(16,16,19,.86)!important;box-shadow:none!important}
 html[data-fx="perf"] ::backdrop{background:#000c!important}
 /* same entrances, reduced to a short fade (delays are kept) */
-html[data-fx="perf"] body :is(.mc-kit-box.mcx-in>li,.mc-kit-box.mcx-in .mcx-s,.mc-steps ol.mcx-in>li>i,.mc-steps ol.mcx-in>li>div,.mcp-flow.mcx-in>li>i,.mcp-flow.mcx-in>li>div,.mcv-mosaic.mcx-in>button,.mcv-card,.mc-poster-hero,.mc-hero-video,.mc-bar-in,.mcv-links button,.mcv-links a,.mcv-stage .nx,.mcv-stage .pv,#mc-order[open],.mcv-box[open],.mc-bx[open],.mc-vd){animation-name:mc-fade!important;animation-timing-function:ease-out!important}
+html[data-fx="perf"] body :is(.mc-kit-box.mcx-in>li,.mc-kit-box.mcx-in .mcx-s,.mc-steps ol.mcx-in>li>i,.mc-steps ol.mcx-in>li>div,.mcp-flow.mcx-in>li>i,.mcp-flow.mcx-in>li>div,.mcv-mosaic.mcx-in>button,.mcv-card,.mc-poster-hero,.mc-hero-video,.mc-bar-in,.mcv-links button,.mcv-links a,.mcv-stage .nx,.mcv-stage .pv){animation-name:mc-fade!important;animation-timing-function:ease-out!important}
 html[data-fx="perf"] body .floating-nav{animation:mc-fade .4s ease-out backwards!important}
 html[data-fx="perf"] .home-page .mc-heading-word{animation:mc-fade .45s ease-out backwards}
 /* endless effects become a light opacity pulse */

@@ -116,6 +116,7 @@ function HE(){return b.jsxs("footer",{className:"site-footer mc-footer content-w
 function MCPlayer({id,title,go}){const v=O.useRef(null),box=O.useRef(null),[on,setOn]=O.useState(!1),[t,setT]=O.useState(0),[d,setD]=O.useState(0),[mute,setMute]=O.useState(!1),[err,setErr]=O.useState(!1),[wait,setWait]=O.useState(!1),[n,setN]=O.useState(0),[r,setR]=O.useState(9/16);
 const paths=["assets/videos/"+id+".mp4","assets/videos/"+id+".mp4.mp4","videos/"+id+".mp4"];
 O.useEffect(()=>{setN(0);setR(9/16);setErr(!1);setT(0);setD(0);setWait(!1)},[id]);
+O.useEffect(()=>{const e=v.current;if(!e)return;const p=e.play();p&&p.catch(x=>{if(x.name==="NotAllowedError"){e.muted=!0;setMute(!0);e.play().catch(()=>{})}})},[id,n]);
 const play=()=>{const e=v.current;e&&(e.paused?e.play().catch(()=>{}):e.pause())};
 const full=()=>{const e=box.current,m=v.current;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?e.requestFullscreen().catch(()=>{}):m.webkitEnterFullscreen&&m.webkitEnterFullscreen()};
 const clock=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
