@@ -14,3 +14,19 @@ html body .project-dialog.mc-vd.mc-vd.mc-vd{--w:min(100vw - 40px,(100vh - 210px)
 html body .mc-vd .mcp-player:not(:fullscreen){width:100%!important;min-width:0}
 html body .mc-vd .mcp-player:not(:fullscreen) .mcp-view{width:var(--w)!important;height:auto!important;max-width:100%!important;max-height:none!important;aspect-ratio:9/16!important;margin:0 auto!important;background:#000;overflow:hidden}
 html body .mc-vd .mcp-view video{width:100%!important;height:100%!important;object-fit:contain!important;transform:none!important}
+/* player details */
+html body .project-dialog.mc-vd.mc-vd.mc-vd{width:max(290px,var(--w) + 20px)!important}
+html body .mc-vd h2.mc-vd-t,html body .mc-vd h2{font-size:18px!important;padding-right:14px!important;padding-left:40px!important}
+html body .mc-vd .mcp-panel input::-webkit-slider-runnable-track{background-color:rgba(140,140,140,.35)}
+html body .mc-vd .mcpl-row{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;width:100%!important;gap:0!important;margin-inline:0!important;padding-inline:0!important}
+html body .mc-vd .mcpl-row>button{position:static!important;flex:0 0 auto!important;margin:0 4px!important}
+html body .mc-vd .mcpl-row>.mcp-small{width:34px!important;height:34px!important;min-width:0!important;padding:5px!important}
+html body .mc-vd .mcpl-row>.mcp-side{width:44px!important;height:44px!important;min-width:0!important}
+html body .mc-vd .mcpl-row>.mcp-main{width:64px!important;height:56px!important;min-width:0!important}
+@media(max-width:900px){
+ /* logo higher, away from the tab bar */
+ html body.mc-home .site-header .brand,html body .site-header .brand{position:relative!important;top:-8px}
+ /* two-line hero title */
+ html body .home-page .hero h1{font-size:min(10.6vw,54px)!important;line-height:1.5!important;white-space:nowrap!important;letter-spacing:0!important}
+ html body .home-page .hero h1 *{white-space:nowrap!important}
+}

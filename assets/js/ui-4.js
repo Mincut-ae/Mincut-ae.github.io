@@ -1,1 +1,1 @@
-try{if(localStorage.getItem("mc-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}
+document.documentElement.dataset.theme="dark";try{if(localStorage.getItem("mc-theme-2")==="light")document.documentElement.dataset.theme="light"}catch(e){}
